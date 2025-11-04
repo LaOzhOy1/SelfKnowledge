@@ -36,7 +36,8 @@ func main() {
 
 // 通过模板方法 split 对缓冲区里的数据进行抽取
 // 支持自定义定义Split 函数或者使用原生的Split函数
-// 当遇到IO.EOF或读取的文件过大时 Scanning 会返回失败（false），token返回任意一个很久之前的一个数据
+// 当遇到IO.EOF或读取的文件过大时 Scanning 会返回失败（false），
+// token返回任意一个很久之前的一个数据
 // 对于大数据读取推荐使用reader
 // token 是经过分割函数分割出来的某段字符串
 advance, token, err := s.split(s.buf[s.start:s.end], s.err != nil)

@@ -15,23 +15,23 @@ import "fmt"
 //}
 
 // 如果用 range 的方式去遍历一个切片，拿到的 Value 其实是切片里面的值拷贝。
-func main() {
-	slice := []int{10, 20, 30, 40}
-	for index, value := range slice {
-		value++
-		fmt.Printf("value = %d , value-addr = %x , slice-addr = %x\n", value, &value, &slice[index])
-	}
-	for index, value := range slice {
-		fmt.Printf("value = %d , value-addr = %x , slice-addr = %x\n", value, &value, &slice[index])
-	}
-	for index, value := range slice {
-		slice[index] = value + 1
-		fmt.Printf("value = %d , value-addr = %x , slice-addr = %x\n", value, &value, &slice[index])
-	}
-	for index, value := range slice {
-		fmt.Printf("value = %d , value-addr = %x , slice-addr = %x\n", value, &value, &slice[index])
-	}
-}
+//func main() {
+//	slice := []int{10, 20, 30, 40}
+//	for index, value := range slice {
+//		value++
+//		fmt.Printf("value = %d , value-addr = %x , slice-addr = %x\n", value, &value, &slice[index])
+//	}
+//	for index, value := range slice {
+//		fmt.Printf("value = %d , value-addr = %x , slice-addr = %x\n", value, &value, &slice[index])
+//	}
+//	for index, value := range slice {
+//		slice[index] = value + 1
+//		fmt.Printf("value = %d , value-addr = %x , slice-addr = %x\n", value, &value, &slice[index])
+//	}
+//	for index, value := range slice {
+//		fmt.Printf("value = %d , value-addr = %x , slice-addr = %x\n", value, &value, &slice[index])
+//	}
+//}
 
 //func main() {
 //	//   arrayA的指针指向改变会影响goroutine
@@ -52,18 +52,18 @@ func main() {
 //	fmt.Printf("arrayA : %p , %v\n", &arrayA, arrayA)
 //}
 
-//func testArrayPoint1(x *[2]int) {
-//	for true {
-//		fmt.Printf("func Array : %p , %v\n", x, *x)
-//		time.Sleep(time.Second/10)
+//	func testArrayPoint1(x *[2]int) {
+//		for true {
+//			fmt.Printf("func Array : %p , %v\n", x, *x)
+//			time.Sleep(time.Second/10)
+//		}
+//		//(*x)[1] += 100
 //	}
-//	//(*x)[1] += 100
-//}
 //
-//func testArrayPoint2(x *[]int) {
-//	fmt.Printf("func Array : %p , %v\n", x, *x)
-//	(*x)[1] += 100
-//}
+//	func testArrayPoint2(x *[]int) {
+//		fmt.Printf("func Array : %p , %v\n", x, *x)
+//		(*x)[1] += 100
+//	}
 //func main() {
 //	//自动推导类型，同时进行初始化
 //	s1 := []int{1, 2, 3, 4}
@@ -81,13 +81,13 @@ func main() {
 //	s3 = s3[1:4]
 //	fmt.Printf("len=%d,cap=%d\n", len(s3), cap(s3))
 //	//fmt.Printf("invalid value = %d\n",s3[3])
-//	s3 = append(s3,100)
+//	s3 = append(s3, 100)
 //	fmt.Printf("len=%d,cap=%d\n", len(s3), cap(s3))
 //
-//	s3 = append(s3,200)
+//	s3 = append(s3, 200)
 //	fmt.Printf("len=%d,cap=%d\n", len(s3), cap(s3))
 //}
-//
+
 //
 //
 //func ArrayRemoveRepeated(arr []string) []string {
@@ -105,3 +105,13 @@ func main() {
 //	}
 //	return  arr
 //}
+
+func main() {
+	s := []int{0, 1, 2, 3, 4}
+	s2 := s[1:2:5]                  // 1
+	fmt.Println("cap s2:", cap(s2)) //4
+	s2 = append(s2, 5)
+	fmt.Println("cap s:", cap(s))   // 5
+	fmt.Println("cap s2:", cap(s2)) // 4
+
+}
